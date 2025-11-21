@@ -4,7 +4,13 @@ from typing import List
 from models import BookingRequest, BookingResponse, Slot, AppointmentType
 from services import get_slots, book_appointment
 
+from fastapi.responses import RedirectResponse
+
 app = FastAPI(title="Medical Clinic Scheduling API")
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 @app.get("/api/calendly/availability", response_model=List[Slot])
 def get_availability(
